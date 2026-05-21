@@ -178,3 +178,32 @@ def forbidden(_error):
 if __name__ == "__main__":
     app.run(debug=Config.DEBUG)
 
+@app.route('/user/records/add', methods=['GET', 'POST'])
+def add_record():
+    if 'user_id' not in session:
+        return redirect('/login')
+
+    if request.method == 'POST':
+        brand = request.form.get('brand')
+        model = request.form.get('model')
+        horse_power = request.form.get('horse_power')
+        cost = request.form.get('cost')
+
+        records = db_service.load_records()
+
+        new_record = {
+            "id": len(records) + 1,
+            "user_id": session['user_id'],
+            "brand": brand,
+            "model": model,
+            "horse_power": horse_power,
+            "cost": cost
+        }
+
+        records.append(new_record)
+
+        db_service.save_records(records)
+
+        return redirect('/user/dashboard')
+
+    return render_template('add_record.html')
