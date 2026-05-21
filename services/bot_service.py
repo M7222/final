@@ -18,6 +18,7 @@ class BotService:
 
             response = requests.post(url, json=payload)
 
+            print("TELEGRAM RESPONSE:", response.status_code)
             print(response.text)
 
             return response.status_code == 200
