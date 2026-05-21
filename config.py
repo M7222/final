@@ -7,7 +7,7 @@ class Config:
     USERS_FILE = os.path.join(DB_PATH, "users.json")
     RECORDS_FILE = os.path.join(DB_PATH, "records.json")
     BOT_TOKEN = os.environ.get("BOT_TOKEN", "8861739108:AAGzoLJIrDjBhtuEzctYGZIb_zQYt1KKdiQ")
-    CHAT_ID = os.environ.get("CHAT_ID", "")
+    CHAT_ID = os.environ.get("CHAT_ID", "6824671930")
     DEBUG = True
 
 
