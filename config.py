@@ -14,6 +14,6 @@ class Config:
 # Backward-compatible names for the previous Assignment 4 bot files.
 BOT_TOKEN = Config.BOT_TOKEN
 CHAT_ID = Config.CHAT_ID
-WEBHOOK_URL = os.environ.get("WEBHOOK_URL", "http://127.0.0.1:5000")
+WEBHOOK_URL = os.environ.get("WEBHOOK_URL", "ym7222.pythonanywhere.com")
 WEBHOOK_PATH = "/webhook"
 DATA_FILE = os.path.join(Config.DB_PATH, "records.json")
