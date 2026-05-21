@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+    <form class="panel auth-form" method="post" data-validate-auth>
+        <h1>Login</h1>
+        {% if error %}<p class="alert error">{{ error }}</p>{% endif %}
+        <label>
+            Username
+            <input type="text" name="username" minlength="3" required>
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" minlength="6" required>
+        </label>
+        <button class="primary-button" type="submit">Sign in</button>
+        <p class="muted">Admin: admin / admin123. User: testuser / user123.</p>
+    </form>
+</section>
+{% endblock %}
+

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<section class="section-header">
+    <h1>Profile</h1>
+    <p>Account information and password update.</p>
+</section>
+
+{% if message %}
+    <p class="alert {% if success %}success{% else %}error{% endif %}">{{ message }}</p>
+{% endif %}
+
+<section class="two-column">
+    <article class="panel profile-list">
+        <h2>Account</h2>
+        <p><strong>Username:</strong> {{ profile.user.username }}</p>
+        <p><strong>Role:</strong> {{ profile.user.role }}</p>
+        <p><strong>Created:</strong> {{ profile.user.created_at }}</p>
+        <p><strong>Record count:</strong> {{ profile.record_count }}</p>
+    </article>
+
+    <form class="panel form-grid" method="post">
+        <h2>Change password</h2>
+        <label>
+            New password
+            <input type="password" name="password" minlength="6" required>
+        </label>
+        <button class="primary-button" type="submit">Update</button>
+    </form>
+</section>
+{% endblock %}
+

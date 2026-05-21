@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+<section class="section-header">
+    <h1>My Records</h1>
+    <p>Your saved car records.</p>
+</section>
+
+{% if error %}<p class="alert error">{{ error }}</p>{% endif %}
+
+<section class="two-column">
+    <form class="panel form-grid" action="{{ url_for('add_record') }}" method="post">
+        <h2>Add record</h2>
+        <label>
+            Name
+            <input type="text" name="name" required>
+        </label>
+        <label>
+            Horse power
+            <input type="number" name="horse_power" min="1" required>
+        </label>
+        <label>
+            Fuel type
+            <input type="text" name="fuel_type" required>
+        </label>
+        <label>
+            Cost
+            <input type="number" name="cost" min="1" required>
+        </label>
+        <button class="primary-button" type="submit">Add</button>
+    </form>
+
+    <section class="panel">
+        <h2>Records</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>HP</th>
+                    <th>Fuel</th>
+                    <th>Cost</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.name }}</td>
+                    <td>{{ record.horse_power }}</td>
+                    <td>{{ record.fuel_type }}</td>
+                    <td>${{ record.cost }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</section>
+{% endblock %}
+

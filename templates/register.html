@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+    <form class="panel auth-form" method="post" data-validate-auth>
+        <h1>Register</h1>
+        {% if error %}<p class="alert error">{{ error }}</p>{% endif %}
+        <label>
+            Username
+            <input type="text" name="username" minlength="3" required>
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" minlength="6" required>
+        </label>
+        <label>
+            Telegram ID
+            <input type="text" name="telegram_id" placeholder="Optional">
+        </label>
+        <button class="primary-button" type="submit">Create account</button>
+    </form>
+</section>
+{% endblock %}
+

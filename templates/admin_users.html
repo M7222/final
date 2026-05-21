@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Users{% endblock %}
+
+{% block content %}
+<section class="section-header">
+    <h1>User Management</h1>
+    <p>Create, search, and delete accounts.</p>
+</section>
+
+{% if error %}<p class="alert error">{{ error }}</p>{% endif %}
+
+<section class="two-column">
+    <form class="panel form-grid" action="{{ url_for('admin_create_user') }}" method="post" data-validate-auth>
+        <h2>Create user</h2>
+        <label>
+            Username
+            <input type="text" name="username" minlength="3" required>
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" minlength="6" required>
+        </label>
+        <label>
+            Role
+            <select name="role">
+                <option value="user">user</option>
+                <option value="admin">admin</option>
+            </select>
+        </label>
+        <label>
+            Telegram ID
+            <input type="text" name="telegram_id" placeholder="Optional">
+        </label>
+        <button class="primary-button" type="submit">Create</button>
+    </form>
+
+    <section class="panel">
+        <div class="table-tools">
+            <h2>All users</h2>
+            <input type="search" id="userSearch" placeholder="Search users">
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Created</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="usersTableBody">
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.role }}</td>
+                    <td>{{ user.created_at }}</td>
+                    <td>
+                        <form action="{{ url_for('admin_delete_user', user_id=user.id) }}" method="post" data-confirm-delete>
+                            <button class="danger-button" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</section>
+{% endblock %}
+

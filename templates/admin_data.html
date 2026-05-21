@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}All Records{% endblock %}
+
+{% block content %}
+<section class="section-header">
+    <h1>All Records</h1>
+    <p>Paginated records from all users.</p>
+</section>
+
+<section class="panel">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User ID</th>
+                <th>Name</th>
+                <th>HP</th>
+                <th>Fuel</th>
+                <th>Cost</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td>{{ record.id }}</td>
+                <td>{{ record.user_id }}</td>
+                <td>{{ record.name }}</td>
+                <td>{{ record.horse_power }}</td>
+                <td>{{ record.fuel_type }}</td>
+                <td>${{ record.cost }}</td>
+                <td>{{ record.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="pagination">
+        {% if page > 1 %}
+            <a href="{{ url_for('admin_data', page=page-1) }}">Previous</a>
+        {% endif %}
+        <span>Page {{ page }} of {{ total_pages }}</span>
+        {% if page < total_pages %}
+            <a href="{{ url_for('admin_data', page=page+1) }}">Next</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Forbidden{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+    <article class="panel auth-form">
+        <h1>403</h1>
+        <p class="alert error">You do not have permission to open this page.</p>
+        <a class="primary-button" href="{{ url_for('index') }}">Back to dashboard</a>
+    </article>
+</section>
+{% endblock %}
+
